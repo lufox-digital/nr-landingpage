@@ -2,15 +2,15 @@
 
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  */
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Landing Page Generator',
     'description' => 'Generate landing pages with an LLM in a step-by-step backend wizard.',
     'category' => 'module',
-    'author' => 'Netresearch DTT GmbH',
-    'author_email' => 'info@netresearch.de',
+    'author' => 'Lufox Digital GmbH',
+    'author_email' => 'info@lufox.de',
     'state' => 'beta',
     'version' => '0.10.0',
     'constraints' => [

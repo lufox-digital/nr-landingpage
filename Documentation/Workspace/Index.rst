@@ -1,5 +1,5 @@
 ..  SPDX-License-Identifier: GPL-2.0-or-later
-..  SPDX-FileCopyrightText: Netresearch DTT GmbH
+..  SPDX-FileCopyrightText: Lufox Digital GmbH
 
 .. include:: /Includes.rst.txt
 
@@ -16,7 +16,7 @@ Content Workspace
 The Content Workspace keeps the content of a landing page as a **draft**
 before the page exists. The decisions behind it, above all how share links
 are protected, are in
-`ADR-0001 <https://github.com/netresearch/nr-landingpage/blob/main/docs/adr/0001-content-workspace-share-links.md>`__.
+`ADR-0001 <https://github.com/lufox-digital/nr-landingpage/blob/main/docs/adr/0001-content-workspace-share-links.md>`__.
 
 Saving a draft
 ==============

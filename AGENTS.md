@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # AGENTS.md
 
@@ -146,7 +146,7 @@ the original page.
 3. Store generated images in FAL for reuse
 
 **Pending:** FAL output persistence will move to nr-llm
-(see [t3x-nr-llm#107](https://github.com/netresearch/t3x-nr-llm/issues/107)).
+(see [t3x-nr-llm#107](https://github.com/lufox-digital/t3x-nr-llm/issues/107)).
 Once implemented, nr-landingpage will simplify to: trigger task → FAL search.
 
 ## Generation Modes
@@ -228,5 +228,5 @@ docker run --rm -v $(pwd):/project \
 
 ## Contact
 
-- **Issues**: https://github.com/netresearch/nr-landingpage/issues
+- **Issues**: https://github.com/lufox-digital/nr-landingpage/issues
 - **Dependency**: `netresearch/nr-llm` ^0.43.10 || ^0.44 || ^0.45 || ^0.46 || ^0.47 || ^0.48 || ^0.49 || ^0.50 || ^0.51 || ^0.52 || ^0.53

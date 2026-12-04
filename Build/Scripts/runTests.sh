@@ -5,7 +5,7 @@
 # Docker/podman-based test orchestration following TYPO3 core conventions.
 #
 # Reference: https://github.com/TYPO3BestPractices/tea
-# Template: https://github.com/netresearch/typo3-testing-skill
+# Template: https://github.com/lufox-digital/typo3-testing-skill
 #
 
 trap 'cleanUp;exit 2' SIGINT
