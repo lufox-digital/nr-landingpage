@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Architecture and security assurance
 
 This document describes how `nr_landingpage` is built, who and what it talks to, what a site operator can
 expect from it in terms of security, and where its limits are. Every statement refers to the code in this
 repository; file paths are given so that each claim can be checked. Vulnerabilities are reported as described
-in the [organisation security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md), not in
+in the [organisation security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md), not in
 public issues.
 
 ## Actors

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 workspace {
     # cat=workspace; type=boolean; label=Enable the review page for share links: Answers below /nr-landingpage/review. When off, the site answers its standard 404.

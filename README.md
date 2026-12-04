@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Landing Page Generator for TYPO3
 
@@ -161,7 +161,7 @@ Tests/
 
 [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md) describes the actors, components and data flows, what
 the extension guarantees in terms of security and where its limits are. Report vulnerabilities as described in
-the [Netresearch security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md).
+the [Lufox security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md).
 
 ## Contributing
 
