@@ -143,12 +143,12 @@ final class BackendThemeComplianceTest extends UnitTestCase
     {
         $svg = file_get_contents(self::EXTENSION_ROOT . '/Resources/Public/Icons/' . $file);
         self::assertIsString($svg);
-        // Module icons use the brand colour #2F99A4 (netresearch-branding,
-        // typo3-extension-branding.md). Under WCAG 1.4.11 the part needed to
+        // Module icons use the Lufox brand blue #2563EB (lufox-branding,
+        // references/typo3.md). Under WCAG 1.4.11 the part needed to
         // understand the icon is the white glyph on the tile, not the tile's
         // edge against the menu row, so the glyph is what must reach 3:1.
         self::assertSame(1, preg_match('/<path fill="(#[0-9A-Fa-f]{6})" d="M0 0h64v64H0z"\/>/', $svg, $tile));
-        self::assertSame('#2F99A4', strtoupper($tile[1]), $file);
+        self::assertSame('#2563EB', strtoupper($tile[1]), $file);
         preg_match_all('/<path fill="(#[0-9A-Fa-f]{3,6})" d="(?!M0 0h64v64H0z)/', $svg, $glyphs);
         self::assertNotEmpty($glyphs[1], $file);
         foreach ($glyphs[1] as $glyph) {
@@ -189,7 +189,7 @@ final class BackendThemeComplianceTest extends UnitTestCase
         $icons = require self::EXTENSION_ROOT . '/Configuration/Icons.php';
 
         if ((new Typo3Version())->getMajorVersion() < 14) {
-            // 13.4 keeps the self-contained teal tiles, which carry their own
+            // 13.4 keeps the self-contained blue Lufox tiles, which carry their own
             // background and read in either scheme.
             foreach ($icons as $identifier => $configuration) {
                 self::assertSame(SvgIconProvider::class, $configuration['provider'], $identifier);
