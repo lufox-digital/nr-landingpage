@@ -13,7 +13,7 @@ use TYPO3\CMS\Core\Information\Typo3Version;
 
 // TYPO3 v14 ships a redesigned backend with light/dark mode: use the flat,
 // three-color icons that adapt via currentColor. v13 uses the colored
-// (teal tile) variants that match the classic module menu.
+// (blue Lufox tile) variants that match the classic module menu.
 if ((new Typo3Version())->getMajorVersion() >= 14) {
     // Registered like core's own icons: SvgSpriteIconProvider renders
     // <svg><use href="sprite.svg#id"/></svg>, so currentColor resolves against
