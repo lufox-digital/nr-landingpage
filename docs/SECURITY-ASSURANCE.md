@@ -183,4 +183,4 @@ public issues.
 | Path | Origin | Licence |
 |------|--------|---------|
 | `Build/phpunit/FunctionalTestsBootstrap.php` | Same code as `Resources/Core/Build/FunctionalTestsBootstrap.php` of `typo3/testing-framework` | GPL-2.0-or-later (typo3/testing-framework) |
-| `Build/Scripts/runTests.sh` | Based on the test runner of TYPO3BestPractices/tea and the netresearch typo3-testing-skill template, as its header states | See the header of the file |
+| `Build/Scripts/runTests.sh` | Based on the test runner of TYPO3BestPractices/tea and the Lufox typo3-testing-skill template, as its header states | See the header of the file |
