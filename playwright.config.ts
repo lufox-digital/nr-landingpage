@@ -9,7 +9,7 @@ import { defineConfig, devices } from '@playwright/test';
  * Playwright configuration for nr-landingpage E2E tests.
  *
  * At the repository root rather than next to the specs: the shared e2e workflow
- * in netresearch/typo3-ci-workflows runs npm from the root, and Playwright
+ * in lufox-digital/typo3-ci-workflows runs npm from the root, and Playwright
  * discovers its config there. testDir points back at the suite.
  *
  * Requires a running TYPO3 v14 instance; TYPO3_BASE_URL says where. The shared
