@@ -438,8 +438,8 @@ best results:
 -  **Maintain metadata** — fill in title, description, and alternative
    text for images in the TYPO3 File module. Well-tagged images are
    found more reliably by the keyword search.
--  **Use descriptive filenames** — ``netresearch-team-photo.jpg`` is
-   found by the keyword "netresearch"; ``IMG_4832.jpg`` is not.
+-  **Use descriptive filenames** — ``lufox-team-photo.jpg`` is
+   found by the keyword "lufox"; ``IMG_4832.jpg`` is not.
 -  **Fallback behavior** — when no images match the keywords, the
    wizard shows the most recent images from the media library so that
    editors always have something to choose from.
