@@ -13,6 +13,17 @@ level lower.
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-16
+
+### Changed
+
+- The extension, its manual and its links name Lufox Digital GmbH, the new name of Netresearch DTT GmbH, and the GitHub organisation lufox-digital; the contact address is info@lufox.de. The Composer name, the PHP namespace and the extension key stay unchanged ([#171](https://github.com/lufox-digital/nr-landingpage/pull/171), [#172](https://github.com/lufox-digital/nr-landingpage/pull/172), [#173](https://github.com/lufox-digital/nr-landingpage/pull/173), [#180](https://github.com/lufox-digital/nr-landingpage/pull/180)).
+- The extension, module and template icons use the Lufox blue instead of teal; the accent of the extension icon is black instead of orange. The TYPO3 14 icons read their accent from the CSS variable `--lx-icon-accent` instead of `--nr-icon-accent` ([#175](https://github.com/lufox-digital/nr-landingpage/pull/175)).
+
+### Removed
+
+- Four screenshots that no page of the manual used are no longer part of the package ([#176](https://github.com/lufox-digital/nr-landingpage/pull/176), [#177](https://github.com/lufox-digital/nr-landingpage/pull/177)).
+
 ## [0.10.0] - 2026-11-25
 
 ### Added
@@ -529,7 +540,8 @@ Additive/non-breaking 0.x patch. See [#7](https://github.com/netresearch/nr-land
 ### Changes
 Initial release
 
-[Unreleased]: https://github.com/netresearch/nr-landingpage/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/netresearch/nr-landingpage/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/netresearch/nr-landingpage/compare/v0.8.4...v0.9.0
 [0.8.4]: https://github.com/netresearch/nr-landingpage/compare/v0.8.3...v0.8.4
