@@ -21,7 +21,7 @@ jobs:
       archive-prefix: nr-landingpage
       package-name: netresearch/nr-landingpage
 
-  # No upload to TER: TER lists every release from Packagist by itself, at
+  # No upload to TER: TER lists the extension from Packagist by itself, at
   # https://extensions.typo3.org/package/netresearch/nr-landingpage. It refuses
   # to register an extension key that a Packagist package already uses, see
   # "Can not register an extension key of an existing Packagist package" in
