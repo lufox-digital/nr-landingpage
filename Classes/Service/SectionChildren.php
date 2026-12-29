@@ -52,6 +52,28 @@ class SectionChildren
     }
 
     /**
+     * The labels the content element shows for the columns of a type's child
+     * records, in the language of `$languageService`. A column whose label has
+     * no text is left out.
+     *
+     * @return array<string, array<string, string>> `{inline column: {column: label}}`
+     */
+    public function labels(string $cType, LanguageService $languageService): array
+    {
+        $labels = [];
+        foreach ($this->describe([$cType])[$cType] ?? [] as $column => $collection) {
+            foreach ($collection['fields'] as $name => $field) {
+                $label = is_string($field['label'] ?? null) ? $languageService->sL($field['label']) : '';
+                if ($label !== '') {
+                    $labels[$column][$name] = $label;
+                }
+            }
+        }
+
+        return $labels;
+    }
+
+    /**
      * The children of a section as they may be stored and written: only the
      * child-record columns and record columns the type describes (with a
      * user, those the user may set), scalar values as text, rich text

@@ -1220,7 +1220,7 @@ class LandingPageWizard {
 
             // The items of an accordion, card group or icon group (NEXT-229)
             if (section.children && Object.keys(section.children).length > 0) {
-                cardBody.appendChild(this.renderSectionChildren(section.children, index));
+                cardBody.appendChild(this.renderSectionChildren(section.children, index, section.childLabels));
             }
 
             // Image selection area, except for an element with items, which
@@ -1246,9 +1246,10 @@ class LandingPageWizard {
      *
      * @param {Object<string, Array<Object<string, string>>>} children
      * @param {number} index
+     * @param {Object<string, Object<string, string>>} labels The fields' labels by column; a field without one is named by its column name
      * @returns {HTMLElement}
      */
-    renderSectionChildren(children, index) {
+    renderSectionChildren(children, index, labels = {}) {
         const wrapper = document.createElement('fieldset');
         wrapper.className = 'section-children mb-2';
         const legend = document.createElement('legend');
@@ -1268,7 +1269,7 @@ class LandingPageWizard {
                     const label = document.createElement('label');
                     label.className = 'form-label small mb-0';
                     label.htmlFor = id;
-                    label.textContent = this.label('wizard.content.item', position + 1) + ' – ' + field;
+                    label.textContent = this.label('wizard.content.item', position + 1) + ' – ' + (labels[column]?.[field] || field);
 
                     const long = field === 'bodytext' || String(value).length > 120 || /[\r\n]/.test(String(value));
                     const input = document.createElement(long ? 'textarea' : 'input');

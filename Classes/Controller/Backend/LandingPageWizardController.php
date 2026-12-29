@@ -21,6 +21,7 @@ use Netresearch\NrLandingpage\Service\ImageProviderService;
 use Netresearch\NrLandingpage\Service\ImageSearchService;
 use Netresearch\NrLandingpage\Service\PageCreatorService;
 use Netresearch\NrLandingpage\Service\PromptOptimizerService;
+use Netresearch\NrLandingpage\Service\SectionChildren;
 use Netresearch\NrLandingpage\Service\SectionNormalizer;
 use Netresearch\NrLandingpage\Service\SeoCheckService;
 use Netresearch\NrLandingpage\Service\TemplateService;
@@ -66,6 +67,7 @@ final class LandingPageWizardController implements LoggerAwareInterface
         private readonly ?PromptOptimizerService $promptOptimizerService = null,
         private readonly GuardrailHintCapture $hintCapture = new GuardrailHintCapture(),
         private readonly SeoCheckService $seoCheckService = new SeoCheckService(),
+        private readonly ?SectionChildren $sectionChildren = null,
     ) {}
 
     public function indexAction(ServerRequestInterface $request): ResponseInterface
@@ -258,7 +260,7 @@ final class LandingPageWizardController implements LoggerAwareInterface
             $imageErrors = $this->imageProviderService->getImageErrors();
 
             return $this->generatedResponse([
-                'sections' => $contentSections,
+                'sections' => array_map($this->withChildLabels(...), $contentSections),
                 'images' => $images,
                 'imageErrors' => $imageErrors,
                 'hasImageTask' => $template->hasImageTask(),
@@ -318,7 +320,7 @@ final class LandingPageWizardController implements LoggerAwareInterface
 
             // The hints cover every section generated; the editor sees only this one.
             return $this->generatedResponse(
-                $contentSections[$sectionIndex],
+                $this->withChildLabels($contentSections[$sectionIndex]),
                 GuardrailHintCapture::concerning($captured['hints'], $contentSections, $sectionIndex),
             );
         } catch (Throwable $e) {
@@ -982,6 +984,27 @@ final class LandingPageWizardController implements LoggerAwareInterface
         }
 
         return $arguments === [] ? $text : vsprintf($text, $arguments);
+    }
+
+    /**
+     * A generated section for the wizard: one with items also carries the
+     * labels of their fields in the backend user's language. The labels are
+     * added to the answer only; the save does not read them.
+     *
+     * @param array{ctype: string, children?: array<string, list<array<string, string>>>, ...} $section
+     * @return array<string, mixed>
+     */
+    private function withChildLabels(array $section): array
+    {
+        $languageService = $GLOBALS['LANG'] ?? null;
+        if (($section['children'] ?? []) === []
+            || !$this->sectionChildren instanceof SectionChildren
+            || !$languageService instanceof LanguageService
+        ) {
+            return $section;
+        }
+
+        return [...$section, 'childLabels' => $this->sectionChildren->labels($section['ctype'], $languageService)];
     }
 
     private function forbiddenResponse(): ResponseInterface
