@@ -27,12 +27,11 @@ Composer Installation
 
    composer require netresearch/nr-landingpage
 
-Activate the extension:
+.. attention::
 
-.. code-block:: bash
-   :caption: Activate the extension
-
-   vendor/bin/typo3 extension:activate nr_landingpage
+   The extension requires a Composer-based TYPO3 installation. TER lists it
+   from Packagist and holds no archive for the Extension Manager (classic
+   mode). ``nr_llm`` also needs PHP libraries that only Composer installs.
 
 Database Setup
 ==============
@@ -44,7 +43,7 @@ Update the database schema:
 .. code-block:: bash
    :caption: Update database schema
 
-   vendor/bin/typo3 database:updateschema
+   vendor/bin/typo3 extension:setup
 
 Alternatively, use the TYPO3 Install Tool:
 
@@ -75,7 +74,7 @@ After installation, follow these steps to create your first landing
 page:
 
 1.  **Configure LLM backend** — Navigate to
-    :guilabel:`System > LLM Configurations` and create a
+    :guilabel:`AI > Setup > LLM Configurations` and create a
     configuration with your API credentials (e.g. OpenAI API key)
 
 2.  **Set brand colors** — Navigate to
@@ -135,7 +134,7 @@ When upgrading to a new version:
 .. code-block:: bash
 
    composer update netresearch/nr-landingpage
-   vendor/bin/typo3 database:updateschema
+   vendor/bin/typo3 extension:setup
 
 Always run the database schema update after upgrading, as new versions
 may add columns or indexes.

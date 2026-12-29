@@ -21,11 +21,18 @@ all without leaving the TYPO3 backend.
 composer require netresearch/nr-landingpage
 ```
 
-Activate the extension in the TYPO3 Extension Manager or via CLI:
+Then create its database fields:
 
 ```bash
-vendor/bin/typo3 extension:activate nr_landingpage
+vendor/bin/typo3 extension:setup
 ```
+
+### Composer only — no classic mode
+
+> [!WARNING]
+> nr_landingpage requires a Composer-based TYPO3 installation. TER lists it from
+> Packagist and holds no archive for the Extension Manager (classic mode). nr_llm
+> also needs PHP libraries that only Composer installs.
 
 ## Configuration
 

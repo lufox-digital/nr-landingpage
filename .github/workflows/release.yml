@@ -21,7 +21,8 @@ jobs:
       archive-prefix: nr-landingpage
       package-name: netresearch/nr-landingpage
 
-  # TER publishing is disabled until nr_landingpage is registered on
-  # extensions.typo3.org and TYPO3_EXTENSION_KEY / TYPO3_TER_ACCESS_TOKEN
-  # secrets are configured. Without the token the reusable workflow hard-fails
-  # (exit 255) on every tag push. Re-enable once the extension is on TER.
+  # No upload to TER: TER lists every release from Packagist by itself, at
+  # https://extensions.typo3.org/package/netresearch/nr-landingpage. It refuses
+  # to register an extension key that a Packagist package already uses, see
+  # "Can not register an extension key of an existing Packagist package" in
+  # https://extensions.typo3.org/faq.

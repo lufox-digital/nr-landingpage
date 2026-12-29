@@ -38,7 +38,7 @@ The step cannot be skipped. Correct the cause, then press
 **Causes and solutions:**
 
 1.  **No LLM configuration** — ensure at least one LLM configuration
-    exists in :guilabel:`System > LLM Configurations` and is not
+    exists in :guilabel:`AI > Setup > LLM Configurations` and is not
     hidden or deleted
 2.  **Invalid API key** — verify your API credentials in the LLM
     configuration record
