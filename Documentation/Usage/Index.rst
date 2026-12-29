@@ -354,7 +354,12 @@ BeforePageCreationEvent
 
 Dispatched before the page and its content elements are written to the
 database. Use this to modify page properties, add custom fields, or
-filter the content elements. Both are public properties of the event.
+change fields of the content elements. Both are public properties of the
+event.
+
+Keep the number and the order of the content elements. Images and
+animations are assigned by position, so a removed or moved element would
+get them wrong.
 
 .. code-block:: php
    :caption: EXT:my_extension/Classes/EventListener/CustomPageFields.php
@@ -368,13 +373,10 @@ filter the content elements. Both are public properties of the event.
        public function __invoke(BeforePageCreationEvent $event): void
        {
            $event->pageData['author'] = 'Marketing';
-           // Leave out text elements without text
-           $event->contentElements = array_values(array_filter(
-               $event->contentElements,
-               static fn(array $element): bool
-                   => ($element['CType'] ?? '') !== 'text'
-                       || ($element['bodytext'] ?? '') !== '',
-           ));
+           foreach ($event->contentElements as $index => $element) {
+               // "Layout 3" for every heading
+               $event->contentElements[$index]['header_layout'] = 3;
+           }
        }
    }
 
