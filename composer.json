@@ -3,6 +3,27 @@
     "type": "typo3-cms-extension",
     "description": "Landing Page Generator - Generate landing pages with an LLM in a step-by-step backend wizard.",
     "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Lufox Digital GmbH",
+            "homepage": "https://www.lufox.de/",
+            "role": "Developer"
+        }
+    ],
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "AI",
+        "LLM",
+        "landing-page",
+        "content",
+        "backend"
+    ],
+    "homepage": "https://github.com/lufox-digital/nr-landingpage",
+    "support": {
+        "issues": "https://github.com/lufox-digital/nr-landingpage/issues",
+        "source": "https://github.com/lufox-digital/nr-landingpage"
+    },
     "require": {
         "php": "^8.2",
         "netresearch/nr-llm": "^0.54 || ^0.55",
