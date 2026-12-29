@@ -125,6 +125,20 @@ final class PageCreatorServiceChildrenTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function theItemFieldsHaveTheirTcaLabelsInTheGivenLanguage(): void
+    {
+        $file = 'LLL:EXT:nr_landingpage/Resources/Private/Language/locallang.xlf:';
+        $GLOBALS['TCA']['tx_nrlpfixture_item']['columns']['header']['label'] = $file . 'wizard.content.sectionHeader';
+        $GLOBALS['TCA']['tx_nrlpfixture_item']['columns']['align']['label'] = $file . 'no.such.key';
+
+        $labels = $this->get(SectionChildren::class)->labels('nrlp_accordion', $this->get(LanguageServiceFactory::class)->create('de'));
+
+        // A label without a text is left out: the wizard then shows the column.
+        self::assertSame(['tx_nrlpfixture_items' => ['header' => 'Abschnitts-Überschrift', 'bodytext' => 'Text']], $labels);
+        self::assertSame([], $this->get(SectionChildren::class)->labels('text', $this->get(LanguageServiceFactory::class)->create('de')));
+    }
+
+    #[Test]
     public function anEditorWithoutTheItemTableIsRefusedAndNothingIsCreated(): void
     {
         $editor = $this->setUpBackendUser(2);

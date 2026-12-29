@@ -22,6 +22,7 @@ use Netresearch\NrLandingpage\Service\ImageProviderService;
 use Netresearch\NrLandingpage\Service\ImageSearchService;
 use Netresearch\NrLandingpage\Service\PageCreatorService;
 use Netresearch\NrLandingpage\Service\PromptOptimizerService;
+use Netresearch\NrLandingpage\Service\SectionChildren;
 use Netresearch\NrLandingpage\Service\TemplateService;
 use Netresearch\NrLandingpage\Tests\Unit\Service\Fixtures\FakeGuardrailHintCollector;
 use Netresearch\NrLandingpage\Tests\Unit\Service\Fixtures\StorableMessageException;
@@ -44,6 +45,7 @@ use TYPO3\CMS\Core\Database\Query\Expression\ExpressionBuilder;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Http\Stream;
+use TYPO3\CMS\Core\Localization\LanguageService;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
@@ -339,6 +341,58 @@ final class LandingPageWizardControllerTest extends UnitTestCase
         self::assertTrue($data['success']);
         self::assertCount(1, $data['data']['sections']);
         self::assertSame('Hero', $data['data']['sections'][0]['section']);
+    }
+
+    #[Test]
+    public function generateContentActionNamesTheItemFieldsOfASectionWithItems(): void
+    {
+        $sections = $this->decode($this->subjectWithItems()->generateContentAction(
+            $this->createJsonRequest(['templateUid' => 1]),
+        ))['data']['sections'];
+
+        self::assertSame(['tx_items' => [['bodytext' => 'Answer']]], $sections[1]['children']);
+        self::assertSame(['tx_items' => ['bodytext' => 'Text']], $sections[1]['childLabels']);
+        self::assertArrayNotHasKey('childLabels', $sections[0], 'a section without items');
+    }
+
+    #[Test]
+    public function regenerateSectionActionNamesTheItemFields(): void
+    {
+        $section = $this->decode($this->subjectWithItems()->regenerateSectionAction(
+            $this->createJsonRequest(['templateUid' => 1, 'sectionIndex' => 1]),
+        ))['data'];
+
+        self::assertSame('FAQ', $section['section']);
+        self::assertSame(['tx_items' => ['bodytext' => 'Text']], $section['childLabels']);
+    }
+
+    /**
+     * A controller that generates a text section and an accordion with one item.
+     */
+    private function subjectWithItems(): LandingPageWizardController
+    {
+        $GLOBALS['LANG'] = $this->createMock(LanguageService::class);
+        $this->mockLoadByUid([...$this->templateRow(), 'allowed_ctypes' => 'text,accordion']);
+        $this->completionService->method('completeJson')->willReturn([
+            ['section' => 'Hero', 'ctype' => 'text', 'header' => 'Welcome'],
+            ['section' => 'FAQ', 'ctype' => 'accordion', 'header' => 'FAQ', 'children' => ['tx_items' => [['bodytext' => 'Answer']]]],
+        ]);
+        $children = $this->createMock(SectionChildren::class);
+        $children->method('clean')->willReturnCallback(static fn(string $cType, mixed $raw): array => is_array($raw) ? $raw : []);
+        $children->method('labels')->with('accordion', $GLOBALS['LANG'])->willReturn(['tx_items' => ['bodytext' => 'Text']]);
+
+        $arguments = $this->controllerArguments;
+        $arguments[5] = new ContentGeneratorService(
+            $this->completionService,
+            $this->createMock(LlmServiceManagerInterface::class),
+            $this->createMock(LlmConfigurationRepository::class),
+            $this->createMock(CTypeMetadataService::class),
+            $this->createMock(BackendLayoutService::class),
+            new \Netresearch\NrLandingpage\Service\CreativeHtmlSanitizer(),
+            $children,
+        );
+
+        return new LandingPageWizardController(...$arguments, sectionChildren: $children);
     }
 
     #[Test]

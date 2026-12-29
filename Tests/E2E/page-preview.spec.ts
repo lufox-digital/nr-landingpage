@@ -86,6 +86,22 @@ test.describe('Structured content step: page preview', () => {
         await expect(preview(modal).locator('ol.items > li').first()).toContainText('First answer');
     });
 
+    test('names the fields of an item by their labels, and by the column where there is none', async ({ authenticatedPage: page }) => {
+        const modal = await walkToStructuredContent(page, {
+            sections: [{
+                section: 'FAQ', ctype: 'accordion', header: 'FAQ header', subheader: '', bodytext: '', imageUid: 0, imageorient: 0,
+                children: { tx_items: [{ header: 'First question', bodytext: 'First answer' }, { bodytext: 'Second answer' }] },
+                childLabels: { tx_items: { bodytext: 'Text' } },
+            }],
+            images: [],
+        });
+
+        const items = modal.locator('#section-card-0 .section-children');
+        await expect(items.getByLabel('Item 1 – Text', { exact: true })).toHaveValue('First answer');
+        await expect(items.getByLabel('Item 2 – Text', { exact: true })).toHaveValue('Second answer');
+        await expect(items.getByLabel('Item 1 – header', { exact: true })).toHaveValue('First question');
+    });
+
     test('is a sandboxed frame without scripts', async ({ authenticatedPage: page }) => {
         const modal = await walkToStructuredContent(page, {
             ...content,

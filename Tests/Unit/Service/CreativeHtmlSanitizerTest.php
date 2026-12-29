@@ -789,13 +789,20 @@ final class CreativeHtmlSanitizerTest extends UnitTestCase
         self::assertSame('<div>x</div>', $this->subject->sanitize('<div xmlns:a="">x</div>'));
     }
 
+    /**
+     * masterminds/html5 before 2.14 keeps <p> inside <svg>, where the sanitizer removes it. From 2.14 on,
+     * the parser ends the <svg> before <p>, as a browser does, and what follows is HTML.
+     */
     #[Test]
-    public function htmlElementsInsideSvgAreRemoved(): void
+    public function htmlElementsDoNotStayInsideSvg(): void
     {
         $result = $this->subject->sanitize('<svg><p>moved</p><title><b>t</b></title><circle r="1"/></svg><p>kept</p>');
 
         // The parser reads <title> as text, so its markup comes out escaped.
-        self::assertSame('<svg><title>&lt;b&gt;t&lt;/b&gt;</title><circle r="1" /></svg><p>kept</p>', $result);
+        self::assertContains($result, [
+            '<svg><title>&lt;b&gt;t&lt;/b&gt;</title><circle r="1" /></svg><p>kept</p>',
+            '<svg /><p>moved</p><title>&lt;b&gt;t&lt;/b&gt;</title><circle r="1"></circle><p>kept</p>',
+        ]);
     }
 
     #[Test]

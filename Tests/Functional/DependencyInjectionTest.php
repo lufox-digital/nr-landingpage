@@ -21,6 +21,7 @@ use Netresearch\NrLandingpage\Service\ImageProviderService;
 use Netresearch\NrLandingpage\Service\ImageSearchService;
 use Netresearch\NrLandingpage\Service\PageCreatorService;
 use Netresearch\NrLandingpage\Service\PromptOptimizerService;
+use Netresearch\NrLandingpage\Service\SectionChildren;
 use Netresearch\NrLandingpage\Service\TemplateService;
 use Netresearch\NrLandingpage\Service\Workspace\ApprovalService;
 use Netresearch\NrLandingpage\Service\Workspace\DraftAccessGuard;
@@ -157,6 +158,17 @@ final class DependencyInjectionTest extends FunctionalTestCase
 
         $controller = $this->get(LandingPageWizardController::class);
         self::assertSame($capture, (new ReflectionClass($controller))->getProperty('hintCapture')->getValue($controller));
+    }
+
+    /**
+     * The parameter is optional; without the service the wizard names the
+     * fields of an item by their columns.
+     */
+    #[Test]
+    public function wizardControllerIsBuiltWithTheSectionChildren(): void
+    {
+        $controller = $this->get(LandingPageWizardController::class);
+        self::assertInstanceOf(SectionChildren::class, (new ReflectionClass($controller))->getProperty('sectionChildren')->getValue($controller));
     }
 
     #[Test]
