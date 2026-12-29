@@ -13,6 +13,20 @@ level lower.
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-29
+
+### Changed
+
+- `composer.json` and `ext_emconf.php` name keywords, homepage, support links, author, company and the allowed PHP versions, so Packagist and TER show them ([#188](https://github.com/lufox-digital/nr-landingpage/pull/188)).
+- The README and the manual say that the extension needs a Composer-based TYPO3 installation ([#188](https://github.com/lufox-digital/nr-landingpage/pull/188)).
+
+### Fixed
+
+- The content step of the wizard names the fields of an item as the content element does, for example "Item 1 – Text" instead of "Item 1 – bodytext", in the language of the backend user ([#187](https://github.com/lufox-digital/nr-landingpage/pull/187)).
+- The README and the manual name `extension:setup` for the installation. They named `extension:activate`, which TYPO3 does not offer in a Composer installation, and `database:updateschema`, which is no command of TYPO3 ([#188](https://github.com/lufox-digital/nr-landingpage/pull/188)).
+- The examples for the events `BeforePageCreationEvent` and `AfterContentGenerationEvent` use the properties that the events have. They called methods that do not exist ([#188](https://github.com/lufox-digital/nr-landingpage/pull/188)).
+- The manual finds the configurations of nr-llm in **AI > Setup > LLM Configurations** ([#188](https://github.com/lufox-digital/nr-landingpage/pull/188)).
+
 ## [0.10.1] - 2026-12-16
 
 ### Changed
@@ -540,7 +554,8 @@ Additive/non-breaking 0.x patch. See [#7](https://github.com/netresearch/nr-land
 ### Changes
 Initial release
 
-[Unreleased]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.2...HEAD
+[0.10.2]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/netresearch/nr-landingpage/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/netresearch/nr-landingpage/compare/v0.8.4...v0.9.0
