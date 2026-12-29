@@ -27,7 +27,7 @@ Prerequisites
 Before creating templates, ensure that the **nr_llm** extension is
 installed and at least one LLM configuration exists:
 
-1.  Navigate to :guilabel:`System > LLM Configurations`
+1.  Navigate to :guilabel:`AI > Setup > LLM Configurations`
 2.  Create a configuration record with your API credentials (e.g.
     OpenAI API key, Azure endpoint)
 3.  Verify the connection works by using the test button
