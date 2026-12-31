@@ -13,6 +13,10 @@ level lower.
 
 ## [Unreleased]
 
+### Changed
+
+- nr-llm 0.56 is accepted, so the extension installs together with nr-llm 0.56.0.
+
 ## [0.10.2] - 2026-12-29
 
 ### Changed
