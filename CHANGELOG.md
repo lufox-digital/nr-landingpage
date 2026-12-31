@@ -13,6 +13,12 @@ level lower.
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-31
+
+### Changed
+
+- nr-llm 0.56 is accepted, so the extension installs together with nr-llm 0.56.0.
+
 ## [0.10.2] - 2026-12-29
 
 ### Changed
@@ -554,7 +560,8 @@ Additive/non-breaking 0.x patch. See [#7](https://github.com/netresearch/nr-land
 ### Changes
 Initial release
 
-[Unreleased]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.2...HEAD
+[Unreleased]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.3...HEAD
+[0.10.3]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.2...v0.10.3
 [0.10.2]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/lufox-digital/nr-landingpage/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/netresearch/nr-landingpage/compare/v0.9.0...v0.10.0

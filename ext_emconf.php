@@ -13,12 +13,12 @@ $EM_CONF[$_EXTKEY] = [
     'author_email' => 'info@lufox.de',
     'author_company' => 'Lufox Digital GmbH',
     'state' => 'beta',
-    'version' => '0.10.2',
+    'version' => '0.10.3',
     'constraints' => [
         'depends' => [
             'php' => '8.2.0-8.99.99',
             'typo3' => '13.4.0-14.3.99',
-            'nr_llm' => '0.54.0-0.55.99',
+            'nr_llm' => '0.54.0-0.56.99',
         ],
         'suggests' => [
             'workspaces' => '',
